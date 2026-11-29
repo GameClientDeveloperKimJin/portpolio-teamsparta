@@ -32,6 +32,16 @@ nav span{color:var(--mut);min-width:54px;text-align:center;font-variant-numeric:
   <img src="img/s01.webp?v=4" alt="" width="2560" height="1440" fetchpriority="high">
   <div class="sr"></div>
 </section>
+<section class="slide" id="about" data-n="2">
+  <img src="img/about.webp?v=1" alt="" width="2560" height="1440" loading="lazy">
+  <a class="hot" style="left:4.805%;top:30.0%;width:90.391%;height:10.278%" href="#s3" aria-label="Quarantine Line 슬라이드로 이동"></a>
+  <a class="hot" style="left:4.805%;top:41.111%;width:90.391%;height:10.278%" href="#s10" aria-label="BuddyRun 슬라이드로 이동"></a>
+  <a class="hot" style="left:4.805%;top:52.222%;width:90.391%;height:10.278%" href="#s18" aria-label="Symbiont 슬라이드로 이동"></a>
+  <a class="hot" style="left:4.805%;top:63.333%;width:90.391%;height:10.278%" href="#s24" aria-label="Player VS AI 슬라이드로 이동"></a>
+  <a class="hot" style="left:4.805%;top:74.444%;width:90.391%;height:10.278%" href="#s30" aria-label="AI 협업 파이프라인 슬라이드로 이동"></a>
+  <a class="hot" style="left:4.805%;top:85.556%;width:90.391%;height:10.278%" href="#s32" aria-label="Teach And Fight 슬라이드로 이동"></a>
+  <div class="sr">자기소개 Unity 클라이언트 프로그래머 김진. 클라이언트를 중심으로 서버 · 배포까지 직접 구현하고, 직접 플레이하며 고쳐 온 개발자입니다. Quarantine Line: 기획·클라이언트·연출 1인 개발, 피드백 19건 당일 반영, 4일 만에 플레이 가능 빌드. BuddyRun: 클라이언트 + .NET 8 TCP/UDP 서버 직접 구축, AWS EC2 실서버 배포. Symbiont: 적/보스 AI 및 연출 전담, 적 50마리 2.03ms, BT 커스텀 노드 16종. Player VS AI: 네트워크/게임 결과/UI 전담, Google Play 출시, 스폰 스파이크 17.78→1.49ms. AI 협업 파이프라인: 토큰 증가량 28% 절감. Teach And Fight: LLM 동적 규칙 생성.</div>
+</section>
 <section class="slide" id="s2" data-n="2">
   <img src="img/s02.webp" alt="" width="2560" height="1440" loading="lazy">
   <video class="m" style="left:67.422%;top:23.264%;width:25.469%;height:23.611%" src="media/v1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -209,7 +219,7 @@ nav span{color:var(--mut);min-width:54px;text-align:center;font-variant-numeric:
   <div class="sr"></div>
 </section>
 </main>
-<nav aria-label="슬라이드 이동"><button id="prev" aria-label="이전">‹</button><span id="pos">1 / 34</span><button id="next" aria-label="다음">›</button></nav>
+<nav aria-label="슬라이드 이동"><button id="prev" aria-label="이전">‹</button><span id="pos">1 / 35</span><button id="next" aria-label="다음">›</button></nav>
 <script>
 const S=[...document.querySelectorAll('.slide')];let cur=0;
 const pos=document.getElementById('pos');
@@ -225,7 +235,7 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
   else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
   else if(e.key==='Home'){e.preventDefault();go(0);} else if(e.key==='End'){e.preventDefault();go(S.length-1);}});
-document.querySelectorAll('a.hot[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(+a.getAttribute('href').slice(2)-1);history.replaceState(null,'',a.getAttribute('href'));}));
+document.querySelectorAll('a.hot[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(S.indexOf(document.querySelector(a.getAttribute('href'))));history.replaceState(null,'',a.getAttribute('href'));}));
 </script>
 </body>
 </html>
